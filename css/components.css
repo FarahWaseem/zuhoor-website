@@ -1,92 +1,48 @@
 /* ====================================
-   Components CSS - Buttons, Cards, etc.
+   Buttons, form and lightbox
    ==================================== */
 
-/* ============ Buttons ============ */
-.btn {
-  display: inline-block;
-  padding: 10px 24px;
-  border-radius: 15px;
-  font-family: var(--font-secondary);
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 38px;
-  text-align: center;
-  border: none;
-  cursor: pointer;
-  transition: var(--transition-normal);
-  letter-spacing: 0.03em;
-}
+.icon { width: 1.25em; height: 1.25em; flex: none; }
 
-.btn-primary {
-  background: var(--primary-color);
-  color: var(--white);
-}
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.hero :focus-visible, .reviews :focus-visible, .lightbox :focus-visible { outline-color: var(--yellow); }
 
-.btn-primary:hover {
-  background: var(--secondary-color);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
+.skip-link { position: absolute; inset-inline-start: 16px; top: -80px; z-index: 20; padding: 10px 18px; background: var(--yellow); font-weight: 700; }
+.skip-link:focus { top: 12px; }
 
-.btn-secondary {
-  background: transparent;
-  color: var(--primary-color);
-  border: 2px solid var(--primary-color);
-}
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 10px 24px; border: 2px solid transparent; border-radius: var(--corner-sm); font-weight: 700; line-height: 1.4; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.btn-primary { background: var(--indigo); color: var(--white); }
+.btn-primary:hover { background: var(--indigo-dark); }
+.btn-accent { background: var(--yellow); color: var(--ink); }
+.btn-accent:hover { background: var(--white); }
+.btn-ghost { border-color: rgba(255, 255, 255, .55); color: var(--white); }
+.btn-ghost:hover { background: var(--white); border-color: var(--white); color: var(--indigo); }
 
-.btn-secondary:hover {
-  background: var(--primary-color);
-  color: var(--white);
-}
+.round-btn { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: var(--corner-sm); background: var(--indigo); color: var(--white); cursor: pointer; transition: background-color .2s, color .2s, opacity .2s; }
+.round-btn:hover { background: var(--indigo-dark); }
+.reviews .round-btn, .lightbox .round-btn { background: var(--white); color: var(--indigo); }
+.reviews .round-btn:hover, .lightbox .round-btn:hover { background: var(--yellow); color: var(--ink); }
+.round-btn:disabled { opacity: .35; cursor: default; }
 
-.btn-lg {
-  padding: 15px 35px;
-  font-size: 24px;
-}
+.menu-toggle { display: none; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: var(--indigo); cursor: pointer; }
+.menu-toggle .icon { width: 28px; height: 28px; }
+.menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-close { display: block; }
 
-/* ============ Loading States ============ */
-.loading {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(255,255,255,.3);
-  border-radius: 50%;
-  border-top-color: var(--white);
-  animation: spin 1s ease-in-out infinite;
-}
+/* Form */
+.contact-form { display: grid; gap: 20px; padding: clamp(22px, 3vw, 36px); background: var(--white); border-radius: var(--corner); }
+.field label { display: block; margin-bottom: 6px; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 10px 14px; background: var(--white); border: 1.5px solid #8C8BB0; border-radius: 3px 10px 3px 10px; line-height: 1.6; }
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--error); }
+.field-error { margin-top: 6px; font-size: .9375rem; font-weight: 700; color: var(--error); }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* ============ Utilities ============ */
-.text-center {
-  text-align: center;
-}
-
-.text-right {
-  text-align: right;
-}
-
-.text-left {
-  text-align: left;
-}
-
-.mt-1 { margin-top: var(--spacing-xs); }
-.mt-2 { margin-top: var(--spacing-sm); }
-.mt-3 { margin-top: var(--spacing-md); }
-.mt-4 { margin-top: var(--spacing-lg); }
-.mt-5 { margin-top: var(--spacing-xl); }
-
-.mb-1 { margin-bottom: var(--spacing-xs); }
-.mb-2 { margin-bottom: var(--spacing-sm); }
-.mb-3 { margin-bottom: var(--spacing-md); }
-.mb-4 { margin-bottom: var(--spacing-lg); }
-.mb-5 { margin-bottom: var(--spacing-xl); }
-
-.p-1 { padding: var(--spacing-xs); }
-.p-2 { padding: var(--spacing-sm); }
-.p-3 { padding: var(--spacing-md); }
-.p-4 { padding: var(--spacing-lg); }
-.p-5 { padding: var(--spacing-xl); }
+/* Lightbox */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: rgba(24, 23, 62, .96); color: var(--white); }
+.lightbox[open] { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 24px; }
+.lightbox::backdrop { background: none; }
+.lightbox figure { display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.lightbox img { max-height: calc(100dvh - 120px); width: auto; border-radius: var(--corner); }
+.lightbox figcaption { font-family: var(--font-heading); font-weight: 600; }
+.lightbox-close { position: absolute; top: 20px; inset-inline-end: 24px; }
